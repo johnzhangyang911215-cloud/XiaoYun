@@ -1,0 +1,96 @@
+{
+  "side": 360,
+  "cols": 8,
+  "clips": {
+    "idle": {
+      "n": 64,
+      "fps": 12,
+      "repeat": 0
+    },
+    "nap": {
+      "n": 32,
+      "fps": 8,
+      "repeat": 0
+    },
+    "working": {
+      "n": 48,
+      "fps": 16,
+      "repeat": 0
+    },
+    "coffee": {
+      "n": 64,
+      "fps": 16,
+      "repeat": 0
+    },
+    "study": {
+      "n": 48,
+      "fps": 16,
+      "repeat": 0
+    },
+    "hurry": {
+      "n": 48,
+      "fps": 16,
+      "repeat": 0
+    },
+    "overtime": {
+      "n": 48,
+      "fps": 16,
+      "repeat": 0
+    },
+    "approval": {
+      "n": 40,
+      "fps": 12,
+      "repeat": 0
+    },
+    "done": {
+      "n": 72,
+      "fps": 16,
+      "repeat": 44
+    },
+    "failed": {
+      "n": 32,
+      "fps": 10,
+      "repeat": 0
+    },
+    "offline": {
+      "n": 24,
+      "fps": 8,
+      "repeat": 0
+    },
+    "remote": {
+      "n": 48,
+      "fps": 16,
+      "repeat": 0
+    },
+    "fish": {
+      "n": 80,
+      "fps": 15,
+      "repeat": 0
+    },
+    "caught": {
+      "n": 56,
+      "fps": 16,
+      "repeat": 18
+    },
+    "letter": {
+      "n": 48,
+      "fps": 12,
+      "repeat": 17
+    },
+    "pat": {
+      "n": 32,
+      "fps": 16,
+      "repeat": 0
+    },
+    "patwork": {
+      "n": 32,
+      "fps": 16,
+      "repeat": 0
+    },
+    "read": {
+      "n": 40,
+      "fps": 16,
+      "repeat": 0
+    }
+  }
+}

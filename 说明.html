@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Codex 状态灯 · Pixel 3</title>
+<style>
+:root{color-scheme:dark;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",sans-serif;background:#0a0a0c;color:#f4f4fa}
+*{box-sizing:border-box}body{margin:0 auto;padding:54px 30px 72px;width:min(1020px,100%);line-height:1.72}
+header{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+#terminal{background:#aeb7ff;color:#151527;display:inline-flex;justify-content:center;align-items:center;border-radius:11px;width:44px;height:37px;font-family:ui-monospace,monospace;font-size:23px;font-weight:800}
+h1{margin:0;font-size:clamp(24px,3.6vw,36px);letter-spacing:-.02em}
+h2{margin:0 0 10px;font-size:21px;letter-spacing:-.01em}small{color:#a1a1b0;font-size:15px;margin-left:auto}
+p{font-size:16px;line-height:1.82;margin:4px 0 14px;color:#c2c3cf}strong{color:#f1f1f6;font-weight:600}a{color:#bdc4ff;text-decoration-color:#888fb4;text-underline-offset:4px}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px;margin:22px 0 36px}
+figure{margin:0;text-align:center}img{display:block;width:100%;border:1px solid #303037;border-radius:22px;margin-bottom:12px}
+figcaption{font-size:14px;color:#cacbd4}
+section{border-top:1px solid #29292f;padding:24px 0 14px}
+footer{padding-top:16px;color:#9495a1;font-size:13px;border-top:1px solid #29292f}
+@media(max-width:680px){body{padding:28px 19px}.gallery{grid-template-columns:1fr}small{font-size:12px}p{font-size:15px}}
+@media(max-width:500px){header{gap:10px;margin-bottom:18px}header small{display:none}header h1{font-size:clamp(18px,5.8vw,24px);white-space:nowrap}#terminal{flex:none;width:38px;height:33px}}
+.visionChoices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:540px;margin:24px auto;gap:18px}
+.visionChoices figcaption{font-weight:600}
+.visionChoices img{border-radius:18px}
+#camera{scroll-margin-top:12px}
+@media(max-width:500px){.visionChoices{gap:8px}.visionChoices img{border-radius:10px}.visionChoices figcaption{font-size:12px}}
+</style>
+</head>
+<body>
+<header><span id="terminal">›_</span><h1>小云 · Codex 状态灯</h1><small><a href="Help.html" lang="en">English</a></small></header>
+<p><strong>只用电脑也能玩。</strong> 拖动小云可以移动，点一下摸摸头，待机时按住约一秒松手让它打盹。右键选择大小、置顶、鼠标穿透和「小剧场」。开启穿透或隐藏后，从 Mac 菜单栏的「桌面小云」或 Windows 托盘右键菜单恢复。选择「回到右下角」可找回窗口。</p>
+<figure style="margin:16px auto"><img src="screens/floating.webp" alt="桌面小云的八种动作和状态" style="background:#242432"></figure>
+<p><strong>主机负载。</strong> 天蓝色 CPU 是整机最近约两秒的忙碌比例，淡紫色 RAM 是已用物理内存占比的估计值。内存占用高不一定代表系统吃紧。右键「显示主机负载」可同时停止采集和向手机发送这两个数字。手机点「主机」可单独收起或展开，试灯、远程工位牌和断线时自动隐藏。横线表示等待采样。</p>
+<p>桌面试玩在 12 秒后自动返回，点小云也能退出。桌面信封和手机信封分别签收。遇到审批请回到 Codex 核实。没有可读取的本地状态时，悬浮窗会显示「陪伴模式」，小剧场仍可使用。Windows 的远程工位牌需手动开启。</p>
+<p>Windows 联动手机时，先安装 Android SDK Platform-Tools，把 adb 加入 PATH。在 Pixel 3 安装随包的 APK 并打开，USB 连接后允许调试，在小云托盘菜单中开启「连接 Pixel 3」。同一时间只用一台电脑与手机配对。</p>
+<p>打开 Mac 菜单栏的<strong>「Codex 状态灯」</strong>，再把 Pixel 3 上的同名应用留在前台。横放时左边是小云，右边是状态和计时。竖放会自动切换成上下布局。<a href="#theatre">小云剧场</a> · <a href="#remote">远程敲门</a> · <a href="#camera">使用前摄互动</a></p>
+<div class="gallery">
+<figure><img src="screens/idle.webp" alt="蓝紫色的小云挥手"><figcaption>待机时微笑、挥手，显示本地时间</figcaption></figure>
+<figure><img src="screens/running.webp" alt="小云在键盘上打字"><figcaption>进行中，黄色小云敲键盘</figcaption></figure>
+<figure><img src="screens/approval.webp" alt="红色感叹号和待审批提示"><figcaption>待审批，看到红色感叹号请回 Mac</figcaption></figure>
+<figure><img src="screens/done.webp" alt="绿色对勾和用时"><figcaption>本轮完成，绿色小云跳起来庆祝</figcaption></figure>
+</div>
+<section id="theatre"><h2>十幕小云剧场</h2>
+<p>手机切到宠物版，依次点<strong>状态文字 → 试灯 → 顶部「试灯 · 小剧场」</strong>。点图选剧情，想换一幕再点一次顶部按钮。点「退出试灯」返回。演示不会开前摄，不会实际通知 Mac 或签收任务。单幕约 35 秒后自动结束。若收到真实的审批请求或远程提示，会立刻返回实况。</p>
+<figure style="max-width:800px;margin:20px auto"><img src="screens/theatre.webp" alt="Pixel 3 上小云剧场的十种剧情"></figure>
+<p><strong>偷偷钓鱼</strong>　真实模式要先手动开启「看我」。小云见到过人脸后，如果约 30 秒没再看到人，就会在待机或工作时拿出鱼竿。再有人入镜，它会赶快敲键盘。趁鱼还在头上戳戳它。手动哄睡、等你收信、需要审批或显示远程提示时不钓鱼。</p>
+<div class="gallery" id="workScenes">
+<figure><img src="screens/story-fish.webp" alt="小云偷偷钓鱼"><figcaption>你不在，小云钓鱼</figcaption></figure>
+<figure><img src="screens/story-caught.webp" alt="小云头上顶着小鱼敲键盘"><figcaption>你回来了，它还没藏好鱼</figcaption></figure>
+<figure><img src="screens/story-coffee.webp" alt="喝拿铁"><figcaption>5 分钟 · 喝一口咖啡</figcaption></figure>
+<figure><img src="screens/story-glasses.webp" alt="戴上圆眼镜"><figcaption>15 分钟 · 戴眼镜研究</figcaption></figure>
+<figure><img src="screens/story-sweat.webp" alt="满头大汗"><figcaption>30 分钟 · 加速打字</figcaption></figure>
+<figure><img src="screens/story-pile.webp" alt="桌上堆满咖啡杯"><figcaption>1 小时 · 堆满咖啡杯</figcaption></figure>
+<figure><img src="screens/story-jump.webp" alt="撒花和抛键盘"><figcaption>顺利完成 · 抛键盘撒花</figcaption></figure>
+<figure><img src="screens/story-failure.webp" alt="小云委屈地抱住键盘"><figcaption>任务出错 · 抱住键盘</figcaption></figure>
+</div>
+<h2>绿灯过了也能收信</h2>
+<p>小云显示绿色信封时，点信封或文字按钮即可签收。若是在「看我」开启后离开，回来时小云还会举起信封。签收只会清除手机上的未读数，不会替你审批或影响任务。</p>
+<figure style="max-width:680px;margin:20px auto"><img src="screens/story-mail.webp" alt="小云举起绿色信封等待签收，示例为三个完成任务"></figure>
+<p>没开前摄、没见到人脸、同时完成多项，或还有其他任务在跑时，成功次数会保留到下次待机或完成时。开启前摄并在单项完成时检测到人脸，通常只亮绿灯。进行中、审批、异常、远程及断线时暂不展示信封。Mac 程序只统计运行期间监测到的本地成功轮次，不回溯启动前的历史。手机保存两个数字，重开应用也能继续签收。</p>
+</section>
+<section id="remote"><h2>用 UU 远程时，提醒同事别动这台电脑</h2>
+<p>Mac 菜单栏 → <strong>Codex 状态灯 → 远程提示</strong>。默认选中「跟随 UU 被控状态」和「远程加班中」。下班后从家里连入这台 Mac，紫色小云会戴上耳机打字。白天可以换成<strong>「远程办公中」</strong>。横竖屏都能用，手机应用需保持在前台。</p>
+<figure style="max-width:786px;margin:20px auto"><img src="screens/remote.webp" alt="紫色小云戴耳机，显示远程办公中和请勿使用键鼠或关机，底部保留红色待审批提示"><figcaption>横屏示意 · Codex 状态仍在下方，审批请在电脑上完成</figcaption></figure>
+<p><strong>同事如何敲门</strong>　点紫色提示下的「敲门找我」，Mac 右上角会弹出回复选项。你点哪句，小云就举牌显示哪句，约 22 秒后收起。关掉小窗也可从 Mac 菜单栏重新打开。约 90 秒未回复可以再次敲门。只传固定选项，不会打开钉钉或要求同事输入个人信息。</p>
+<div class="gallery" id="bellSteps">
+<figure><img src="screens/story-desk.webp" alt="敲门找我按钮"><figcaption>工位上的手机 · 点一下敲门</figcaption></figure>
+<figure><img src="screens/story-reply.webp" alt="收到回复后小云挥手举牌，请钉钉联系我"><figcaption>Wi-Fi 实测 · 小云举牌回复</figcaption></figure>
+</div>
+<figure style="max-width:360px;margin:0 auto 22px"><img src="screens/knock-panel.webp" alt="Mac 右上角的三句可选回复"><figcaption>Mac 端 · 选择一句回复</figcaption></figure>
+<p><strong>从家里确认手机状态</strong>　远程提示出现后，Mac 菜单栏图标的右上角会多一个紫点。点开菜单也能看到「手机已确认提示」。这表示 Pixel 3 在前台确认了对应的页面，不能判断同事是否看到了。若迟迟没有紫点，检查手机是否在线、已解锁并停在状态灯应用，以及两端是否都已更新。</p>
+<p><strong>手动显示 1 小时</strong>会在到期后回到自动模式。需要更长时间选<strong>「一直显示」</strong>，结束时记得切回「跟随 UU 被控状态」。选<strong>「关闭提示」</strong>可停用检测并恢复普通状态灯。</p>
+<p>自动模式依据这台 Mac 上 UU 被控端的屏幕常亮请求推断。请求释放后约 4 秒撤下提示，手机与 Mac 失联约 6 秒也会撤下。UU 版本或设置变化可能造成误判，可以手动切换。程序不判断你的位置，不会操作 UU、锁定电脑或阻止键鼠输入。</p>
+<p>显示远程提示时，小云会关闭前摄，隐藏「看我」「试灯」、计时和任务数量。提示结束后前摄保持关闭。此时需要重新在手机上点「看我」才会开启。</p>
+</section>
+<section id="camera"><h2>用前置摄像头和小云对视</h2>
+<p>在<strong>宠物版</strong>点空白处，再点<strong>「看我」</strong>。选一个模式，并在手机上允许使用相机。第一次体验可以选「仅限这一次」。默认关闭，每次退出后都需要你在手机上重新开启。Mac 无法远程开启前摄。</p>
+<div class="visionChoices">
+<figure><img src="screens/camera-menu.webp" alt="Pixel 3 底部的看我按钮"><figcaption>① 点空白处，选「看我」</figcaption></figure>
+<figure><img src="screens/camera-options.webp" alt="选择表情互动或眼神跟随"><figcaption>② 选模式，允许使用前摄</figcaption></figure>
+</div>
+<p><strong>表情互动</strong>会跟着你移动和歪头。对着前摄笑一会儿，它会笑着冒爱心。试着闭上一只眼约半秒，它会向你眨眼。光线较暗、距离太远或眼镜反光时，表情可能看不清。</p>
+<p><strong>眼神跟随</strong>只使用相机系统报告的脸部位置，适合长时间陪伴。两种模式都能在你离开又回来时挥手，工作中会留一只爪子继续打字。待机时约 25 秒没看到人，它会先打个盹，满足摸鱼条件后醒来钓鱼。</p>
+<div class="gallery" id="gestures">
+<figure><img src="screens/camera-gaze.webp" alt="小云歪头向左看"><figcaption>歪头和跟随</figcaption></figure>
+<figure><img src="screens/camera-smile.webp" alt="小云微笑冒出爱心"><figcaption>回应微笑</figcaption></figure>
+<figure><img src="screens/camera-wink.webp" alt="小云闭上一只眼"><figcaption>单眼眨眼</figcaption></figure>
+<figure><img src="screens/camera-wave.webp" alt="小云一边打字一边挥手"><figcaption>回来时挥手</figcaption></figure>
+</div>
+<p>上面四幅动作使用模拟信号演示。「找你中」表示前摄在运行，尚未检测到人脸。<strong>点左上角相机按钮的 × 就能关闭。</strong>如需换模式，先关闭再选「看我」。</p>
+<p>处理只在手机内存中进行，不存照片、不录音，不传画面、脸部位置或表情给 Mac，不识别身份。转入后台、锁屏、断开 Mac、收到待审批或异常状态、切换简洁版、开始试灯或连续 5 分钟未见人脸都会关闭前摄。电池达到 38 °C 或未接电且电量不超过 15% 时也会关闭。</p>
+<p>没看到「看我」时，请确认使用宠物版，已连接 Mac，且处于待机、进行中或已完成状态。如果拒绝了权限，可在 Android 的「设置 → 应用 → Codex 状态灯 → 权限 → 相机」里修改。也请检查系统相机开关，并确认前摄没有被其他应用占用。</p>
+</section>
+<section><h2>和小云打招呼</h2>
+<p><strong>轻点小云</strong>，它会笑着冒出爱心。按住滑动，眼睛会跟着手指走。连续摸两下，松手后它会眨一只眼。也可以点 Mac 菜单栏图标，选<strong>「摸摸小云」</strong>。这个动作不会操作任何任务。</p>
+<p><strong>待机时按住约一秒再松手</strong>，小云会打盹 90 秒。待机满三分钟后，它也会隔一会儿小睡半分钟。轻点就能叫醒，有任务或审批时会自动醒来。</p>
+<div class="gallery">
+<figure><img src="screens/greet.webp" alt="黄色小云眨眼，头顶冒出爱心"><figcaption>从 Mac 远程摸摸它</figcaption></figure>
+<figure><img src="screens/sleep.webp" alt="小云闭眼，头顶飘出小小的 Z"><figcaption>待机长按，哄它打盹</figcaption></figure>
+</div>
+<p><strong>点空白处或状态文字</strong>，可以看连接、电量、电池温度和下次切换亮度的时间。选「试灯」预览四个状态，约 10 秒后自动返回。选「简洁版」切回原来的图标，再选「宠物版」即可切回，手机会记住这项选择。</p>
+</section>
+<section><h2>看灯判断进度</h2>
+<p>有多项任务时，待审批优先，其次是进行中。等最后一项结束才显示完成。黄灯计时从最早仍在运行的任务开始。绿灯表示本轮 Codex 正常结束，默认保留 <strong>1 分钟</strong>，之后恢复笑脸。点 Mac 菜单栏的状态灯可调整绿灯时长。</p>
+<p>灰色表示任务中断、出错、状态不可用或连接中断。手机仅作提示，实际审批请在 Mac 上处理。演示画面带有「试灯」标签。收到真实的待审批状态时，试灯会立刻结束。</p>
+</section>
+<section><h2>连接和重连</h2>
+<p>首次将 Pixel 3 接到 Mac，允许这台 Mac 使用 USB 调试。点菜单栏图标，选「通过 USB 安装或更新手机端」。已安装时直接打开手机应用。默认优先用 USB，连接时自动交换本机配对信息。拔线后，两台设备在同一个可互通的局域网中就能继续工作，无需打开 Android 的无线调试。</p>
+<p>如果手机提示「等待连接」，先确认 Mac 上的程序正在运行、手机端停留在前台，并允许 Mac 应用访问本地网络。Wi-Fi 地址改变后，用数据线接回 Mac，选「USB 优先，拔线转 Wi-Fi」，等手机显示 USB 后再拔线。网络禁止设备互访时可以直接用 USB。换手机或重新安装手机应用后需要重新配对。</p>
+<p>退出 Mac 程序或中断通信约 6 秒后，手机会撤下原来的状态。Mac 重启后再次打开菜单栏程序即可。应用不会修改系统休眠、锁屏或 Codex 审批设置。</p>
+</section>
+<section><h2>每天 09:00 调亮，18:30 调暗</h2>
+<p>小云按 Pixel 3 当地时间自动调节亮度，周末照常。白天跑任务时窗口亮度为 30%，显示远程提示时为 26%，待机时为 13%。晚上 18:30 切到 7% 暗档，画面也会变暗。小睡和温度保护会继续生效。</p>
+<p>点状态文字，太阳或月亮旁会显示下一次切换时间。点<strong>「调暗」或「调亮」</strong>可以临时切换，再点一次就恢复自动。下一个切换时间到来时，或重新启动应用后，小云会自动按当时的时间选择亮度。</p>
+<p>手机和 Mac 断开也能按时调节。回到小云时会自动校准。亮度设置只影响小云窗口，不改变手机的系统亮度设置。</p>
+</section>
+<section><h2>长期插电</h2>
+<p>前台保持亮屏，待机和小睡时调暗，画面缓慢移动。电池温度达到 38 °C 时应用会降低亮度和动画帧率。手机同时没有外接电源并且连接中断达两分钟后，应用会取消常亮，按系统设置熄屏。状态灯在前台且接电、未显示远程提示时，电量从低于 80% 升到 80% 会短暂提示手动断电。离开应用后恢复系统的显示策略。</p>
+<p><strong>这台 Pixel 3 上没有启用固定 80% 停充。</strong>在 Android 12 上，长时间连续插电等条件可能触发系统自带的约 70%–80% 充电保护。手动 80% 上限仅适用于 Pixel 6a 和更新机型。需要严格控电时，应使用兼容的外置限充器，或用可独立断电的充电器配合无线连接。请保持通风，避免在阳光直射处长期使用。<a href="https://support.google.com/pixelphone/answer/6090612?hl=zh-Hans">查看 Google 电池说明</a>。</p>
+</section>
+<section><h2>监测范围和隐私</h2>
+<p>Mac 端只读本机 Codex 的任务状态、会话锁和诊断事件。自动远程提示只核对系统常亮信号和相应进程，手机接收固定提示类型和可选的敲门回复编号。任务标题、提示词、命令、文件及回复不会发送到手机。点「摸摸小云」时只会多发一次打招呼的标记。Wi-Fi 传输使用 USB 首次配对生成的密钥加密。手机回传连接确认、电量、电池温度、接电状态、已准备显示的提示类型和可选的临时敲门编号。同步完成信封只传累计数字。应用无需登录。</p>
+<p>适用于这台 Mac 当前的本地 Codex。红灯依据工具事件和状态变化推断，日志批量写入可能让提示延迟约 10 秒，短暂请求、某些插件弹窗或版本变化可能漏报。远端任务、普通问答和系统权限弹窗不保证覆盖。有关运行状态的定义可查看 <a href="https://developers.openai.com/codex/app-server/#track-thread-status-changes">Codex App Server 文档</a>。</p>
+</section>
+<footer>小云 4.0 · macOS / Windows x64 / Pixel 3</footer>
+</body>
+</html>

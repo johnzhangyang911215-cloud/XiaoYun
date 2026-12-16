@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XiaoYun · Desktop and Pixel guide</title>
+<style>
+*{box-sizing:border-box}body{max-width:880px;margin:auto;padding:42px 6% 88px;background:#11121b;color:#f1f1ff;font:17px/1.68 -apple-system,Segoe UI,sans-serif}
+p,li{color:#c3c5d9}a{color:#c5b5ff}b,strong{color:#f3f3ff}h1,h2{letter-spacing:-.035em;line-height:1.15}h1{font-size:clamp(38px,6vw,62px)}h2{margin-top:2em}img{display:block;width:100%;border-radius:18px;background:#27283a}
+</style>
+</head>
+<body>
+<a href="说明.html" lang="zh">中文说明</a>
+<h1>Meet XiaoYun.</h1>
+<p>A small floating cloud follows local Codex turns. Drag it anywhere. Click it to say hello. Right-click to change the size, pin it, or choose a scene. No phone is required.</p>
+<img src="screens/floating.webp" alt="XiaoYun idle, working, waiting for approval, celebrating, upset, working late, wearing headphones and holding mail">
+<h2>Read the light</h2>
+<p><b>Blue</b> means idle. <b>Yellow</b> means a turn is running. <b>Red</b> means a possible approval. Review it in Codex on your computer. <b>Green</b> celebrates a normal finish for one minute. Gray indicates an error or interruption. “No data” means there is no compatible local status source. The pet can still play.</p>
+<p>A green light means a turn ended normally. Check the result yourself. Local database formats and diagnostic events vary by Codex version. Brief approvals can be missed, late or misidentified. Remote work and other apps are outside this monitor.</p>
+<h2>Float and play</h2>
+<ul>
+<li>On macOS open the menu bar icon and <b>Floating pet</b>. On Windows right-click the tray icon. Use these menus to bring the pet back after hiding it or enabling click-through. Select <b>Reset position</b> to return to the lower right.</li>
+<li>Hold an idle pet for a second and release for a nap. Click to wake it. During a run you will see coffee after 5 minutes, glasses at 15, sweat at 30 and a stack of mugs at 60.</li>
+<li>After the green light fades, click the envelope to acknowledge completions on this desktop. This leaves phone receipts and Codex untouched.</li>
+<li>Use <b>Try a scene</b> for fishing, getting caught, confetti and more. Click to exit or wait 12 seconds. Approval and live desk signs take priority. Demos stay local.</li>
+</ul>
+<h2>Optional Pixel 3</h2>
+<p>The Pixel app has a Chinese interface. Install Android SDK Platform-Tools on the computer. Connect a Pixel 3 with a USB data cable and allow USB debugging on your own computer. In the Mac menu choose <b>Install or update Pixel app via USB</b>. On Windows install the supplied APK on the phone and enable <b>Connect Pixel 3</b> in the tray. Leave the phone app unlocked and in front. After the first pairing, both devices can use the same reachable private Wi-Fi network. Reconnect USB if the address changes. Pair with one computer at a time.</p>
+<p>Tap the status, then <b>试灯</b> and <b>试灯 · 小剧场</b> to preview all ten scenes. Tap <b>看我</b> to opt in to gaze or expression mode. With the phone camera enabled, leave the frame for 30 seconds after it sees a face. Come back to catch XiaoYun fishing. Images stay in memory on the phone. This feature turns off on loss of connection, an approval, a remote sign, or five minutes without a face.</p>
+<p>At 09:00 the phone app brightens. At 18:30 it dims. Temporary choices last to the next change or restart. There is a reminder at 80% when charging crosses the threshold. The app cannot stop charging.</p>
+<h2>Host CPU and memory</h2>
+<p>Blue shows recent CPU busy time on the computer. Purple shows estimated physical memory use. High usage alone does not measure memory pressure. The readings update about every two seconds. A dash means a sample is unavailable. Uncheck <b>Show host CPU / RAM</b> to stop sampling and sending these percentages to the phone. On the phone tap <b>主机</b> (Host) to fold or unfold the meter. It hides during a demo, desk sign or disconnection.</p>
+<h2>Remote work</h2>
+<p>Enable a desk sign to show the purple pet. Mac can also infer incoming UU sessions from the local display activity signal. Windows offers manual signs. A visitor taps <b>敲门找我</b>. Reply from the Mac panel or Windows tray. Only the fixed response is shown on the phone, in Chinese. No external message is sent.</p>
+<h2>What stays private</h2>
+<p>Desktop clients query local status databases read-only. The phone receives status, counts, duration, optional host percentages and fixed sign codes. No prompt, file contents, commands or answers are sent to it. The desktop pet has no camera access. Neither version can approve a request.</p>
+</body></html>

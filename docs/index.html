@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fbfaf7">
+<meta name="description" content="小云 XiaoYun · 一只会演 Codex 进度的桌面宠物。An animated Codex status pet for macOS, Windows and Pixel 3.">
+<title>小云 XiaoYun · Codex 桌面宠物</title>
+<link rel="icon" href="media/brand.png">
+<link rel="stylesheet" href="site.css">
+<script defer src="pet.js"></script>
+<script defer src="release.js"></script>
+<script defer src="guide.js"></script>
+<script defer src="site.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="library" aria-hidden="true">
+ <symbol id="dl" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5m-13 5v3q0 2 2 2h12q2 0 2-2v-3"/></symbol>
+ <symbol id="go" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+ <symbol id="playIcon" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7Z" fill="currentColor"/></symbol>
+ <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+ <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+ <symbol id="spark" viewBox="0 0 34 40"><path d="M17 1C19 14 20 17 33 20 20 23 19 26 17 39 15 26 14 23 1 20 14 17 15 14 17 1Z" fill="currentColor"/></symbol>
+ <symbol id="check" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol>
+ <symbol id="pauseIcon" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3.5"/></symbol>
+ <symbol id="mac" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2.4"/><path d="M9 21h6m-3-4v4M2 13h20M9.5 7.2v.2m5-.2v.2m-4 2.3q1.5 1.3 3 0"/></symbol>
+ <symbol id="win" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 2h9v9H2zm11 0h9v9h-9zM2 13h9v9H2zm11 0h9v9h-9z"/></symbol>
+ <symbol id="phone" viewBox="0 0 24 24"><rect x="6" y="1.5" width="12" height="21" rx="3"/><path d="M10 4h4m-3 15.7h2"/></symbol>
+</svg>
+<header class="shell">
+ <a href="#home" class="word"><img src="media/brand.png" alt="">XiaoYun</a>
+ <nav><a href="#play" data-zh="小剧场" data-en="Play"></a><a href="#guide" data-zh="玩法指南" data-en="Guide"></a><a href="#download" data-zh="下载" data-en="Download"></a></nav>
+ <div class="languages" aria-label="语言 / Language"><button id="zh" lang="zh-CN">中文</button><button id="en" lang="en">EN</button></div>
+</header>
+<main id="home">
+<section class="shell hero">
+ <div class="intro">
+  <div class="kicker"><span class="terminal">›_</span><span>CODEX</span><i></i><span data-zh="桌面宠物" data-en="DESKTOP PET"></span></div>
+  <h1><span data-zh="你的桌面，" data-en="A little cloud"></span><br><em data-zh="多了一朵云。" data-en="for your code."></em></h1>
+  <p class="lead" data-zh="小云把 Codex 的进度演给你看。开工时敲键盘，等你审批时举起感叹号，任务完成就跳起来撒花。" data-en="XiaoYun types while Codex works, holds up a red alert when you’re needed, and throws confetti when a turn finishes."></p>
+  <div class="ctas">
+   <a class="primary" href="#download"><svg><use href="#dl"/></svg><span data-zh="下载小云" data-en="Get XiaoYun"></span></a>
+   <button id="watch"><span class="playCircle"><svg><use href="#playIcon"/></svg></span><span data-zh="看真机演示" data-en="Watch it run"></span><small>0:37</small></button>
+  </div>
+  <div class="osline"><span>macOS</span><i></i><span>Windows</span><i></i><span>Pixel 3</span></div>
+ </div>
+ <div class="desk" id="desk">
+  <div class="sky">
+   <div class="grid"></div>
+   <span class="live"><b></b><span data-zh="互动试玩" data-en="INTERACTIVE"></span></span>
+   <button class="motion" aria-label="暂停动画 / Pause" type="button"><svg><use href="#pauseIcon"/></svg></button>
+   <svg class="sticker s1"><use href="#spark"/></svg><svg class="sticker s2"><use href="#spark"/></svg>
+   <svg class="sticker s3"><use href="#spark"/></svg><svg class="sticker s4"><use href="#spark"/></svg>
+   <svg class="puffs" viewBox="0 0 610 310" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#ffffff" opacity=".48" d="M-10 150Q28 124 60 153Q80 83 142 110Q174 122 182 170Q230 148 257 188Q327 142 358 208Q419 165 454 195Q484 107 529 144Q557 47 625 104V320H-10Z"/>
+    <path fill="#fff" opacity=".82" d="M-12 180Q18 160 55 189Q106 129 160 191Q204 180 216 223Q308 177 354 246Q397 205 427 234Q465 163 523 201Q549 140 585 171Q607 140 629 143V340H-12Z"/>
+   </svg>
+   <div class="petArea"><canvas id="cloud" role="button" tabindex="0" aria-label="摸摸小云 / Pet XiaoYun"></canvas><img src="media/brand.png" alt="XiaoYun" id="fallback" hidden></div>
+   <span class="note"><span data-zh="戳戳我！" data-en="Pet me!"></span><svg viewBox="0 0 80 43"><path d="M71 4C78 25 42 34 9 24m12-7L7 24l10 12"/></svg></span>
+   <div class="status"><div class="reading" aria-live="polite"><b></b><span id="caption"></span></div>
+    <div class="metrics" aria-label="示例负载 / Sample load"><span id="cpu"></span><span id="ram"></span></div>
+   </div>
+  </div>
+  <div class="states" role="group" aria-label="选择状态 / Choose a state" id="states"></div>
+ </div>
+</section>
+<section class="shell theatre" id="play">
+ <div class="heading">
+  <div><div class="kicker"><i class="line"></i>PLAYTIME</div>
+  <h2 data-zh="它还会偷偷摸鱼。" data-en="It even goes fishing."></h2></div>
+  <button class="arrow" id="all"><span data-zh="试玩全部动作" data-en="Try every scene"></span><svg><use href="#go"/></svg></button>
+ </div>
+ <div id="cards"></div>
+</section>
+<section class="guide" id="guide"><div class="shell guideBody">
+ <div><div class="kicker"><i class="line"></i>FIELD GUIDE</div><h2 data-zh="怎么玩？" data-en="How to play"></h2>
+ <p class="aside" data-zh="电脑上可以单独养。多一台 Pixel 3，还能把它变成会互动的工位牌。" data-en="Keep it on your desktop, or pair a Pixel 3 for a second screen that can look back."></p>
+ <div class="phonePreview"><img src="media/host-device.png" loading="lazy" alt="小云运行中，显示电脑负载 / Pixel 3 with host CPU and RAM"><span></span></div>
+ </div>
+ <div id="faq"></div>
+</div></section>
+<section class="shell downloads" id="download">
+ <div class="heading"><div><div class="kicker"><i class="line"></i>DOWNLOAD</div><h2 data-zh="带一只小云回家。" data-en="Take XiaoYun home."></h2></div>
+ <p class="aside" data-zh="无需注册。桌面版能独立运行，手机版需要电脑配对。" data-en="No account needed. The desktop pet works alone. The phone app needs a paired computer."></p></div>
+ <div id="platforms"></div>
+ <p id="releaseNote"></p>
+ <div class="fine"><a href="#guide" data-zh="查看安装指南" data-en="Read the setup guide"></a><a id="hashes" href="downloads/SHA256SUMS" data-zh="校验下载文件" data-en="Verify downloads"></a></div>
+</section>
+</main>
+<footer class="shell"><a href="#home" class="word"><img src="media/brand.png" alt="">XiaoYun</a>
+ <span data-zh="独立社区作品，与 OpenAI 无隶属关系。" data-en="An independent community project. Not affiliated with OpenAI."></span>
+ <a id="source" href="../README.md" data-zh="项目源码 ↗" data-en="Source ↗"></a>
+</footer>
+<dialog id="movie" aria-label="Pixel 3 演示 / Demo">
+ <div class="dialogtop"><strong data-zh="Pixel 3 真机演示" data-en="Recorded on a Pixel 3"></strong><button class="close"><svg><use href="#cross"/></svg></button></div>
+ <video playsinline controls muted preload="none" poster="media/desk.webp" src="media/pixel.mp4"></video>
+ <p data-zh="无声录像。小剧场使用模拟状态，敲门演示不会通知电脑。" data-en="Silent recording. These playful scenes use sample states. A demo knock never alerts a computer."></p>
+</dialog>
+<dialog id="theatre" aria-label="小云剧场 / Scenes">
+ <div class="dialogtop"><strong data-zh="小云剧场" data-en="XiaoYun’s stage"></strong><button class="close"><svg><use href="#cross"/></svg></button></div>
+ <div class="sceneBody"><div id="stage"><canvas tabindex="0" id="actor" role="button" aria-label="互动 / Interact"></canvas><b id="sceneLabel"></b></div><div id="choices"></div></div>
+ <p id="hint"></p>
+</dialog>
+<noscript>小云需要启用 JavaScript 才能动起来。 · Enable JavaScript to play. <a href="../README.md">README</a></noscript>
+</body></html>

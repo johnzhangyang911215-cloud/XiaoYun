@@ -1,0 +1,8 @@
+| 平台 / Platform | 安装文件 / Download | 打开方式 / Launch |
+| --- | --- | --- |
+| macOS 13+ · Apple silicon / Intel | [Mac ZIP](docs/downloads/XiaoYun-macOS-4.0.zip) | 解压后打开 `Codex 状态灯.app` · Open the extracted app |
+| Windows 10/11 · x64 | [Windows ZIP](docs/downloads/XiaoYun-Windows-x64-4.0.zip) | 解压后运行 `XiaoYun.exe` · Run the extracted executable |
+| Google Pixel 3 · Android | [Pixel APK](docs/downloads/XiaoYun-Pixel3-4.0.apk) | 安装并打开「Codex 状态灯」· Open the app, then pair |
+
+[校验值 / SHA-256](docs/downloads/SHA256SUMS) · Mac 为本地签名，未公证。Windows 尚未签名，待 Windows 实机验收。安装前核对来源，或自行从源码构建。  
+The Mac app is ad hoc signed and has not been notarized. The Windows build is unsigned and awaits a native Windows check. Verify provenance before running or build from source.
